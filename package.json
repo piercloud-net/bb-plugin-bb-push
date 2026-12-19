@@ -1,0 +1,37 @@
+{
+  "name": "bb-plugin-bb-push",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "bb's own events on your phone: a thread waiting on you, a failure, an approval — pushed through the web-push plugin",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/piercloud-net/bb-plugin-bb-push.git"
+  },
+  "homepage": "https://github.com/piercloud-net/bb-plugin-bb-push",
+  "keywords": [
+    "bb-plugin",
+    "web-push",
+    "notifications",
+    "threads"
+  ],
+  "engines": {
+    "bb": ">=0.51.1-nightly.48446888482.1 <0.52.0",
+    "bbPluginSdk": ">=0.6.132",
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node test/run.ts",
+    "check": "npm install --no-save --no-audit --no-fund typescript@5.9 @types/node@22 && tsc --noEmit -p tsconfig.json"
+  },
+  "bb": {
+    "name": "bb on your phone",
+    "description": "A thread that finished, a run that failed, an approval waiting: pushed to the devices that asked to be woken. The text is encrypted to each device by the Push plugin, and it can be content-free if you prefer.",
+    "branding": {
+      "icon": "Bell"
+    },
+    "server": "./src/server.ts",
+    "app": "./src/app.ts"
+  }
+}
